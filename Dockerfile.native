@@ -48,7 +48,7 @@ RUN PGO_FLAG=""; \
     -o metrics-governor ./cmd/metrics-governor
 
 # Stage 3: Minimal runtime image
-FROM alpine:3.23
+FROM alpine:3.24
 
 RUN apk add --no-cache ca-certificates
 
