@@ -29,10 +29,10 @@ jobs:
       result: ${{ steps.scan.outputs.result }}
       details: ${{ steps.scan.outputs.details }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -72,7 +72,7 @@ jobs:
       result: ${{ steps.evaluate.outputs.result }}
       details: ${{ steps.evaluate.outputs.details }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install Trivy
         run: |
@@ -132,7 +132,7 @@ jobs:
       result: ${{ steps.evaluate.outputs.result }}
       details: ${{ steps.evaluate.outputs.details }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install Trivy
         run: |
@@ -195,7 +195,7 @@ jobs:
       result: ${{ steps.result.outputs.result }}
       details: ${{ steps.result.outputs.details }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -241,7 +241,7 @@ jobs:
       result: ${{ steps.evaluate.outputs.result }}
       details: ${{ steps.evaluate.outputs.details }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install checkov
         run: pip3 install checkov
@@ -304,7 +304,7 @@ jobs:
       result: ${{ steps.result.outputs.result }}
       details: ${{ steps.result.outputs.details }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Check for Rust code
         id: check
@@ -362,7 +362,7 @@ jobs:
       result: ${{ steps.result.outputs.result }}
       details: ${{ steps.result.outputs.details }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install syft
         env:
@@ -382,7 +382,7 @@ jobs:
         run: syft dir:. -o cyclonedx-json=sbom-cyclonedx.json
 
       - name: Upload SBOM artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: sbom
           path: |
@@ -455,7 +455,7 @@ jobs:
       !contains(github.event.pull_request.labels.*.name, 'release:skip')
     steps:
       - name: Post security scan comment
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             // Collect results
