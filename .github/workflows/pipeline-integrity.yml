@@ -29,10 +29,10 @@ jobs:
       passed: ${{ steps.run.outputs.passed }}
       failed: ${{ steps.run.outputs.failed }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -74,10 +74,10 @@ jobs:
       passed: ${{ steps.run.outputs.passed }}
       failed: ${{ steps.run.outputs.failed }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -119,10 +119,10 @@ jobs:
       passed: ${{ steps.run.outputs.passed }}
       failed: ${{ steps.run.outputs.failed }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -164,10 +164,10 @@ jobs:
       passed: ${{ steps.run.outputs.passed }}
       failed: ${{ steps.run.outputs.failed }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -296,7 +296,7 @@ jobs:
           cat pipeline-comment.md
 
       - name: Post pipeline integrity comment
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');

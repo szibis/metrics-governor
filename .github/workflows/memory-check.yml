@@ -29,10 +29,10 @@ jobs:
       passed: ${{ steps.run.outputs.passed }}
       failed: ${{ steps.run.outputs.failed }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -74,10 +74,10 @@ jobs:
       passed: ${{ steps.run.outputs.passed }}
       failed: ${{ steps.run.outputs.failed }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -119,10 +119,10 @@ jobs:
       passed: ${{ steps.run.outputs.passed }}
       failed: ${{ steps.run.outputs.failed }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -164,10 +164,10 @@ jobs:
       passed: ${{ steps.run.outputs.passed }}
       failed: ${{ steps.run.outputs.failed }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -209,10 +209,10 @@ jobs:
       passed: ${{ steps.run.outputs.passed }}
       failed: ${{ steps.run.outputs.failed }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -254,10 +254,10 @@ jobs:
       passed: ${{ steps.run.outputs.passed }}
       failed: ${{ steps.run.outputs.failed }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -293,12 +293,12 @@ jobs:
       github.event_name == 'pull_request' &&
       !contains(github.event.pull_request.labels.*.name, 'release:skip')
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -381,7 +381,7 @@ jobs:
 
       - name: Post benchmark comment
         if: steps.detect.outputs.skip != 'true' && steps.benchstat.outputs.has_regressions == 'true' && github.event_name == 'pull_request'
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
@@ -545,7 +545,7 @@ jobs:
           cat memory-comment.md
 
       - name: Post memory check comment
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');

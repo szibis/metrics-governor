@@ -28,7 +28,7 @@ jobs:
       packages: ${{ steps.detect.outputs.packages }}
       has_changes: ${{ steps.detect.outputs.has_changes }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -142,13 +142,13 @@ jobs:
       matrix:
         package: ${{ fromJson(needs.detect-changes.outputs.packages) }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Check benchmark cache
         id: cache-check
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ./benchmark-cache
           key: benchmark-${{ github.event.pull_request.number }}-${{ matrix.package }}-${{ hashFiles(format('internal/{0}/**/*.go', matrix.package)) }}
@@ -178,7 +178,7 @@ jobs:
 
       - name: Set up Go
         if: steps.should-run.outputs.skip != 'true'
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -212,7 +212,7 @@ jobs:
           cp ./benchmark-cache/benchmark-${{ matrix.package }}.txt .
 
       - name: Upload benchmark results
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: benchmark-${{ matrix.package }}
           path: benchmark-${{ matrix.package }}.txt
@@ -223,12 +223,12 @@ jobs:
     needs: detect-changes
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -248,7 +248,7 @@ jobs:
           fi
 
       - name: Download previous benchmark data
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ./cache
           key: ${{ runner.os }}-benchmark
@@ -303,7 +303,7 @@ jobs:
           echo "Benchmark history updated with $(jq '.entries | length' ./cache/benchmark-history.json) entries"
 
       - name: Upload benchmark artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: benchmark-results-full
           path: |
@@ -318,12 +318,12 @@ jobs:
     if: github.event_name == 'pull_request'
     needs: [detect-changes, benchmark-targeted]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -332,7 +332,7 @@ jobs:
         run: go install golang.org/x/perf/cmd/benchstat@latest
 
       - name: Download baseline benchmark
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ./cache
           key: ${{ runner.os }}-benchmark
@@ -340,14 +340,14 @@ jobs:
             ${{ runner.os }}-benchmark
 
       - name: Download current benchmark results
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           path: ./current
           pattern: benchmark-*
 
       - name: Restore baseline cache
         id: baseline-cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ./baseline-cache
           key: baseline-${{ github.event.pull_request.base.sha }}-${{ join(fromJson(needs.detect-changes.outputs.packages), '-') }}
@@ -528,7 +528,7 @@ jobs:
           cat comparison.md >> $GITHUB_STEP_SUMMARY
 
       - name: Comment on PR
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
